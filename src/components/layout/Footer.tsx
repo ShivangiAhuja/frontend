@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { APP_NAME, APP_TAGLINE, NAV_LINKS } from '@/lib/constants';
-import { Heart, Facebook, Twitter, Instagram, Linkedin, Youtube, Send, Mail, Phone, MapPin } from 'lucide-react';
+import { Heart, Send, Mail, Phone, MapPin, Users, MessageCircle, Camera, Briefcase, Video } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { useToast } from '../ui/Toast';
 
@@ -37,19 +37,19 @@ export const Footer: React.FC = () => {
             </p>
             <div className="flex items-center gap-3">
               <a href="#" className="p-2 rounded-lg bg-slate-800 hover:bg-primary-600 hover:text-white transition-colors">
-                <Facebook className="h-4 w-4" />
+                <Users className="h-4 w-4" />
               </a>
               <a href="#" className="p-2 rounded-lg bg-slate-800 hover:bg-primary-600 hover:text-white transition-colors">
-                <Twitter className="h-4 w-4" />
+                <MessageCircle className="h-4 w-4" />
               </a>
               <a href="#" className="p-2 rounded-lg bg-slate-800 hover:bg-primary-600 hover:text-white transition-colors">
-                <Instagram className="h-4 w-4" />
+                <Camera className="h-4 w-4" />
               </a>
               <a href="#" className="p-2 rounded-lg bg-slate-800 hover:bg-primary-600 hover:text-white transition-colors">
-                <Linkedin className="h-4 w-4" />
+                <Briefcase className="h-4 w-4" />
               </a>
               <a href="#" className="p-2 rounded-lg bg-slate-800 hover:bg-primary-600 hover:text-white transition-colors">
-                <Youtube className="h-4 w-4" />
+                <Video className="h-4 w-4" />
               </a>
             </div>
           </div>

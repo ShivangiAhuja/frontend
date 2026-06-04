@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -9,7 +9,7 @@ import Link from 'next/link';
 import api from '@/lib/api';
 import { formatCurrency } from '@/lib/utils';
 
-export default function PaymentSuccessPage() {
+function PaymentSuccessContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const donationId = searchParams.get('id');
@@ -43,8 +43,8 @@ export default function PaymentSuccessPage() {
   }, [donationId]);
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center py-16 px-4">
-      <Card className="max-w-md w-full text-center p-8 md:p-12 shadow-2xl bg-white border-primary-100 flex flex-col items-center gap-6">
+    <Card className="max-w-md w-full text-center p-8 md:p-12 shadow-2xl bg-white border-primary-100 flex flex-col items-center gap-6">
+
         
         {/* Animated Check */}
         <div className="h-16 w-16 bg-green-50 rounded-full flex items-center justify-center text-green-600 shadow-inner">
@@ -110,6 +110,15 @@ export default function PaymentSuccessPage() {
           Lighting the Path of Hope
         </div>
       </Card>
+  );
+}
+
+export default function PaymentSuccessPage() {
+  return (
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center py-16 px-4">
+      <Suspense fallback={<div>Loading payment details...</div>}>
+        <PaymentSuccessContent />
+      </Suspense>
     </div>
   );
 }

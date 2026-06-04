@@ -33,17 +33,43 @@ export const Card: React.FC<CardProps> = ({
     outlined: 'border border-slate-200 bg-transparent',
   };
 
-  const Element = hoverEffect ? motion.div : 'div';
-
   const motionProps = hoverEffect
     ? {
         whileHover: { y: -5, boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04)' },
-        transition: { type: 'spring', stiffness: 300, damping: 20 },
+        transition: { type: 'spring' as const, stiffness: 300, damping: 20 },
       }
     : {};
 
+  if (hoverEffect) {
+    return (
+      <motion.div
+        className={cn(
+          baseClasses,
+          variantClasses[variant],
+          isClickable ? 'cursor-pointer' : '',
+          className
+        )}
+        onClick={onClick}
+        {...motionProps}
+      >
+        {imageUrl && (
+          <div className="relative h-48 w-full overflow-hidden bg-slate-100">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={imageUrl}
+              alt={imageAlt}
+              className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+              loading="lazy"
+            />
+          </div>
+        )}
+        <div className="p-6">{children}</div>
+      </motion.div>
+    );
+  }
+
   return (
-    <Element
+    <div
       className={cn(
         baseClasses,
         variantClasses[variant],
@@ -51,7 +77,6 @@ export const Card: React.FC<CardProps> = ({
         className
       )}
       onClick={onClick}
-      {...motionProps}
     >
       {imageUrl && (
         <div className="relative h-48 w-full overflow-hidden bg-slate-100">
@@ -65,7 +90,7 @@ export const Card: React.FC<CardProps> = ({
         </div>
       )}
       <div className="p-6">{children}</div>
-    </Element>
+    </div>
   );
 };
 
